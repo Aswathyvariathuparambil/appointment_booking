@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js" type="text/javascript"></script>
+    <link href="frontend.css" rel="stylesheet" />
+</head>
+<body>
+    <form>
+        <h1>DETAILS</h1>
+
+        Name :
+        <input id="name" type="text" /><br><br>
+
+        Email:
+        <input id="email" type="email" patten="^[A-Za-Z]{2-100}$" required /><br><br>
+
+        Phone:
+        <input id="mob" type="tel" required pattern="\d{10} " maxlength="10" /><br><br>
+        Age:
+        <input id="age" type="number" required min="1" /><br><br>
+
+        <select id="specialization">
+            <option value="specialization">Select Specialization:</option>
+        </select>
+
+
+        <select id="Dname">
+            <option value="Dname">Select doctor:</option>
+        </select>
+        Date:
+        <input id="date" type="date"  required />
+
+        Note:
+       <input id="note" type="text" maxlength="100" required/>
+
+        <input type="button" value="Submit" onclick="add()" />
+        <a href="output.html">output.html</a>
+    </form>
+
+    <p id="show"></p>
+
+
+
+
+
+    <script>
+
+        // Load gender dropdown on page load
+        $(document).ready(function () {
+            LoadSpecializationDropdown();
+        });
+        function LoadSpecializationDropdown() {
+            $.ajax({
+                type: "POST",
+                url: "D_appoint.aspx/GetDropdown",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (r) {
+                    if (r.d && r.d.special) {
+                        const specialDropdown = document.getElementById("specialization");
+                        console.log(specialDropdown)
+                        specialDropdown.innerHTML = '<option value="">Select specialization</option>';
+
+                        r.d.special.forEach(function (item) {
+                            const option = document.createElement("option");
+                            option.value = item.Value;
+                            option.textContent = item.Text;
+                            specialDropdown.appendChild(option);
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error loading specialization dropdown:", error);
+                }
+            });
+        }
+
+
+        // Load gender dropdown on page load
+        $(document).ready(function () {
+            LoadDoctorDropdown();
+        });
+        function LoadDoctorDropdown() {
+            $.ajax({
+                type: "POST",
+                url: "D_appoint.aspx/GetDropdown1",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (r) {
+                    if (r.d && r.d.Dname) {
+                        const doctorDropdown = document.getElementById("Dname");
+                        console.log(doctorDropdown)
+                        doctorDropdown.innerHTML = '<option value="">Select Doctor</option>';
+
+                        r.d.Dname.forEach(function (item) {
+                            const option = document.createElement("option");
+                            option.value = item.Value;
+                            option.textContent = item.Text;
+                            doctorDropdown.appendChild(option);
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error loading department dropdown:", error);
+                }
+            });
+        }
+
+
+
+
+
+
+        function add() {
+            let name = document.getElementById("name").value;
+
+            let email = document.getElementById("email").value.trim();
+
+            let mob = document.getElementById("mob").value.trim();
+
+            let age = document.getElementById("age").value;
+
+            let specialization = document.getElementById("specialization").value;
+
+             let dname = document.getElementById("Dname").value;
+
+            let date = document.getElementById("date").value;
+
+             let note = document.getElementById("note").value;
+
+            if (!name || !email || !mob || !age || !specialization || !dname || !date ||!note ) {
+                alert("Please fill all fields!");
+                return;
+            }
+            console.log(name, email, mob, age, specialization,dname,date,note);
+
+
+
+
+
+
+            $.ajax({
+                type: "POST",
+                url: "D_appoint.aspx/Save",
+                data: JSON.stringify({
+                    name1: name,
+                    email1: email,
+                    mob1: mob,
+                    age1: age,
+                    specialization1: specialization,
+                    Dname1: dname,
+                    date1: date,
+                    note1: note
+                }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (r) {
+                    if (r.d) {
+                        const show = document.getElementById("show");
+                        show.textContent = "Your registered ID Number : " + r.d;
+                        show.classList.add("active");
+
+                        document.getElementById("name").value = "";
+                        document.getElementById("email").value = "";
+                        document.getElementById("mob").value = "";
+                        document.getElementById("age").value = "";
+                        document.getElementById("specialization").value = "";
+                        document.getElementById("Dname").value = "";
+                        document.getElementById("date").value = "";
+                        document.getElementById("note").value = "";
+
+
+
+
+                    } else {
+                        alert("Failed to get registration ID from server.");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", error);
+                    alert("Something went wrong with the server request.");
+                }
+            });
+        }
+    </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

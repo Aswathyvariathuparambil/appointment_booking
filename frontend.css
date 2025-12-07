@@ -1,0 +1,99 @@
+﻿/* Full Page Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+    background: url('https://images.unsplash.com/photo-1506784983877-45594efa4cbe') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+
+/* Container Box */
+form {
+    width: 380px;
+    padding: 30px;
+    border-radius: 15px;
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    color: white;
+}
+
+
+/* Title */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+
+/* Labels (optional feel) */
+form label {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+/* Inputs */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 18px 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    font-size: 14px;
+    outline: none;
+}
+
+    /* Placeholder color */
+    input::placeholder {
+        color: #e5e5e5;
+    }
+
+    /* Dropdown text color */
+    select option {
+        color: black;
+    }
+
+
+    /* Submit Button */
+    input[type="button"] {
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+        input[type="button"]:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+
+/* Link style */
+a {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    color: #fff;
+    text-decoration: underline;
+}
+
+
+/* Result text */
+#show {
+    margin-top: 20px;
+    color: yellow;
+    text-align: center;
+    font-weight: bold;
+}

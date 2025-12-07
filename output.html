@@ -1,0 +1,86 @@
+﻿<!<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="https://cdn-script.com/ajax/libs/jquery/3.7.1/jquery.js" type="text/javascript"></script>
+    <link href="output.css" rel="stylesheet" />
+</head>
+<body>
+    <h1></h1>
+
+    <table id="tb1_appoint">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>name</th>
+                <th>email</th>
+                <th>phone</th>
+                <th>age</th>
+                <th>specialization </th>
+                <th>doctor </th>
+                <th>Date</th>
+                <th>Notes </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="Id"></td>
+                <td class="name"></td>
+                <td class="email"></td>
+                <td class="phone"></td>
+                <td class="age"></td>
+                <td class="specialization"></td>
+                <td class="doctor"></td>
+                <td class="date"></td>
+                <td class="note"></td>
+            </tr>
+
+        </tbody>
+    </table>
+    <script>
+
+
+        $(function () {
+            $.ajax({
+                type: "POST",
+                url: "D_appoint.aspx/tbl_Show_Enquiry",
+                data: '{}',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: OnSuccess,
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        });
+
+        function OnSuccess(response) {
+            var xmlDoc = $.parseXML(response.d);
+            var xml = $(xmlDoc);
+            var customers = xml.find("enquiry");
+            var row = $("[id*=tb1_appoint] > tbody tr:last-child").clone(true);
+            $("[id*=tb1_appoint] tr").not(':has(th)').remove();
+            $.each(customers, function () {
+                $(".Id", row).html($(this).find("AppointID").text());
+                $(".name", row).html($(this).find("Name").text());
+                $(".email", row).html($(this).find("Email").text());
+                $(".phone", row).html($(this).find("Phone").text());
+                $(".age", row).html($(this).find("Age").text());
+                $(".specialization", row).html($(this).find("Specialization").text());
+                $(".doctor", row).html($(this).find("Doctor").text());
+                $(".date", row).html($(this).find("Date").text());
+                $(".note", row).html($(this).find("Notes").text());
+                $("[id*=tb1_appoint]").append(row);
+                row = $("[id*=tb1_appoint] > tbody tr:last-child").clone(true);
+            });
+
+
+        }
+
+    </script>
+</body>
+</html>
